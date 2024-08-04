@@ -28,8 +28,8 @@
     "nan": "~2.17.0"
   },
   "devDependencies": {
-    "eslint": "~8.43.0",
-    "eslint-config-prettier": "~8.8.0",
+    "eslint": "~8.57.0",
+    "eslint-config-prettier": "~8.10.0",
     "husky": "~8.0.3",
     "prettier": "~2.8.8",
     "tree-sitter-cli": "~0.20.8"
