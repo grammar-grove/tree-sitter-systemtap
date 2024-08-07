@@ -8,6 +8,9 @@
  * @author OK Ryoko <ryoko@kyomu.jp.net>
  */
 
+/// <reference types="tree-sitter-cli/dsl" />
+// @ts-check
+
 /**
  * Enumeration of operator precedences.
  *
