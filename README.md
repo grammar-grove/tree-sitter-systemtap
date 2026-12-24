@@ -1,40 +1,36 @@
 # tree-sitter-systemtap
 
-[SystemTap] grammar and queries for [tree-sitter] as interpreted by [Ryoko] from the SystemTap v4.8 man pages, language reference, tapsets and test suite
+[![CI](https://github.com/grammar-grove/tree-sitter-systemtap/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-systemtap/actions/workflows/ci.yml)
 
-## Objectives
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for SystemTap, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-- Enable accurate syntax highlighting in a manner consistent with the SystemTap language server
-- Help SystemTap script authors avoid parser errors
-- Provide a rich concrete syntax tree
-- Strike an intuitive balance between tree-sitter and SystemTap conventions
+## Origin
 
-## Language feature checklist
+Forked from [ok-ryoko/tree-sitter-systemtap](https://github.com/ok-ryoko/tree-sitter-systemtap). Upstream changes are merged in by
+hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-- [x] Literals
-- [x] Comments
-- [x] Variable declarations
-- [x] Expressions
-- [x] Statements
-- [x] Function definitions
-- [x] Probe point definitions and aliases
-- [x] Conditional preprocessing
-- [x] Preprocessor macro definitions and expansions
-- [x] Embedded C
+## Use
+
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
+
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
+
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
 
 ## License
 
-tree-sitter-systemtap is free and open source software licensed under the [MIT license][license].
-
-## Acknowledgements
-
-tree-sitter-systemtap takes after work done by [Max Brunsfeld] for [tree-sitter’s C grammar][tree-sitter-c] and [Vasil Markoukin] for [tree-sitter-tlaplus].
-
-[license]: ./LICENSE.txt
-[Max Brunsfeld]: https://github.com/maxbrunsfeld
-[Ryoko]: https://github.com/ok-ryoko
-[SystemTap]: https://sourceware.org/systemtap/
-[tree-sitter-c]: https://github.com/tree-sitter/tree-sitter-c
-[tree-sitter-tlaplus]: https://github.com/tlaplus-community/tree-sitter-tlaplus
-[tree-sitter]: https://github.com/tree-sitter/tree-sitter
-[Vasil Markoukin]: https://github.com/susliko
+[MIT](LICENSE), with the upstream authors' copyright retained.

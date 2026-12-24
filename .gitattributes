@@ -1,8 +1,9 @@
-*             text=auto
+* text=auto eol=lf
 
-bindings/**   linguist-generated=true
-src/**        linguist-generated=true
-Makefile      linguist-generated=true
-Package.swift linguist-generated=true
-binding.gyp   linguist-generated=true
-setup.py      linguist-generated=true
+src/*.json linguist-generated
+src/parser.c linguist-generated
+src/tree_sitter/* linguist-generated
+
+# Corpus inputs keep their exact line endings. ~keep
+test/corpus/*.txt -text
+test/corpus/syntax_crlf.txt text eol=crlf
