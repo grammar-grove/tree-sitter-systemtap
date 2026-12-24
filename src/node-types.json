@@ -1,161 +1,5 @@
 [
   {
-    "type": "_expression",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "array_in_expression",
-        "named": true
-      },
-      {
-        "type": "assignment_expression",
-        "named": true
-      },
-      {
-        "type": "binary_expression",
-        "named": true
-      },
-      {
-        "type": "call_expression",
-        "named": true
-      },
-      {
-        "type": "context_variable_expansion",
-        "named": true
-      },
-      {
-        "type": "grouping_expression",
-        "named": true
-      },
-      {
-        "type": "identifier",
-        "named": true
-      },
-      {
-        "type": "literal",
-        "named": true
-      },
-      {
-        "type": "member_expression",
-        "named": true
-      },
-      {
-        "type": "subscript_expression",
-        "named": true
-      },
-      {
-        "type": "ternary_expression",
-        "named": true
-      },
-      {
-        "type": "unary_expression",
-        "named": true
-      },
-      {
-        "type": "update_expression",
-        "named": true
-      }
-    ]
-  },
-  {
-    "type": "_preprocessor_expression",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "preprocessor_condition",
-        "named": true
-      },
-      {
-        "type": "preprocessor_logical_expression",
-        "named": true
-      }
-    ]
-  },
-  {
-    "type": "_statement",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "break_statement",
-        "named": true
-      },
-      {
-        "type": "continue_statement",
-        "named": true
-      },
-      {
-        "type": "delete_statement",
-        "named": true
-      },
-      {
-        "type": "expression_statement",
-        "named": true
-      },
-      {
-        "type": "for_statement",
-        "named": true
-      },
-      {
-        "type": "foreach_statement",
-        "named": true
-      },
-      {
-        "type": "if_statement",
-        "named": true
-      },
-      {
-        "type": "next_statement",
-        "named": true
-      },
-      {
-        "type": "null_statement",
-        "named": true
-      },
-      {
-        "type": "return_statement",
-        "named": true
-      },
-      {
-        "type": "statement_block",
-        "named": true
-      },
-      {
-        "type": "try_statement",
-        "named": true
-      },
-      {
-        "type": "while_statement",
-        "named": true
-      }
-    ]
-  },
-  {
-    "type": "_variable_declarator",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "array_declarator",
-        "named": true
-      },
-      {
-        "type": "conditional_preprocessing",
-        "named": true
-      },
-      {
-        "type": "identifier",
-        "named": true
-      },
-      {
-        "type": "init_declarator",
-        "named": true
-      },
-      {
-        "type": "preprocessor_macro_expansion",
-        "named": true
-      }
-    ]
-  },
-  {
     "type": "aggregation_operator",
     "named": true,
     "fields": {}
@@ -205,7 +49,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -213,7 +69,27 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
+            "named": true
+          },
+          {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
             "named": true
           },
           {
@@ -221,7 +97,23 @@
             "named": true
           },
           {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
             "type": "tuple_index",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -241,7 +133,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -249,11 +153,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -385,7 +325,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -393,11 +345,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -413,7 +401,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -421,11 +421,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -525,7 +561,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -533,11 +581,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -558,7 +642,19 @@
         "required": false,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -566,11 +662,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -580,7 +712,55 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -616,6 +796,7 @@
   {
     "type": "comment",
     "named": true,
+    "extra": true,
     "fields": {}
   },
   {
@@ -656,7 +837,11 @@
         "required": true,
         "types": [
           {
-            "type": "_preprocessor_expression",
+            "type": "preprocessor_condition",
+            "named": true
+          },
+          {
+            "type": "preprocessor_logical_expression",
             "named": true
           }
         ]
@@ -686,7 +871,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -694,11 +891,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -733,7 +966,19 @@
       "required": true,
       "types": [
         {
-          "type": "_expression",
+          "type": "array_in_expression",
+          "named": true
+        },
+        {
+          "type": "assignment_expression",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "call_expression",
           "named": true
         },
         {
@@ -741,11 +986,47 @@
           "named": true
         },
         {
+          "type": "context_variable_expansion",
+          "named": true
+        },
+        {
           "type": "embedded_code",
           "named": true
         },
         {
+          "type": "grouping_expression",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
           "type": "preprocessor_macro_expansion",
+          "named": true
+        },
+        {
+          "type": "subscript_expression",
+          "named": true
+        },
+        {
+          "type": "ternary_expression",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "update_expression",
           "named": true
         }
       ]
@@ -781,7 +1062,19 @@
       "required": true,
       "types": [
         {
-          "type": "_expression",
+          "type": "array_in_expression",
+          "named": true
+        },
+        {
+          "type": "assignment_expression",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "call_expression",
           "named": true
         },
         {
@@ -789,11 +1082,47 @@
           "named": true
         },
         {
+          "type": "context_variable_expansion",
+          "named": true
+        },
+        {
           "type": "embedded_code",
           "named": true
         },
         {
+          "type": "grouping_expression",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
           "type": "preprocessor_macro_expansion",
+          "named": true
+        },
+        {
+          "type": "subscript_expression",
+          "named": true
+        },
+        {
+          "type": "ternary_expression",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "update_expression",
           "named": true
         }
       ]
@@ -808,7 +1137,55 @@
         "required": true,
         "types": [
           {
-            "type": "_statement",
+            "type": "break_statement",
+            "named": true
+          },
+          {
+            "type": "continue_statement",
+            "named": true
+          },
+          {
+            "type": "delete_statement",
+            "named": true
+          },
+          {
+            "type": "expression_statement",
+            "named": true
+          },
+          {
+            "type": "for_statement",
+            "named": true
+          },
+          {
+            "type": "foreach_statement",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "next_statement",
+            "named": true
+          },
+          {
+            "type": "null_statement",
+            "named": true
+          },
+          {
+            "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "statement_block",
+            "named": true
+          },
+          {
+            "type": "try_statement",
+            "named": true
+          },
+          {
+            "type": "while_statement",
             "named": true
           }
         ]
@@ -950,7 +1327,55 @@
         "required": true,
         "types": [
           {
-            "type": "_statement",
+            "type": "break_statement",
+            "named": true
+          },
+          {
+            "type": "continue_statement",
+            "named": true
+          },
+          {
+            "type": "delete_statement",
+            "named": true
+          },
+          {
+            "type": "expression_statement",
+            "named": true
+          },
+          {
+            "type": "for_statement",
+            "named": true
+          },
+          {
+            "type": "foreach_statement",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "next_statement",
+            "named": true
+          },
+          {
+            "type": "null_statement",
+            "named": true
+          },
+          {
+            "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "statement_block",
+            "named": true
+          },
+          {
+            "type": "try_statement",
+            "named": true
+          },
+          {
+            "type": "while_statement",
             "named": true
           }
         ]
@@ -970,7 +1395,19 @@
         "required": false,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -978,11 +1415,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -1076,7 +1549,19 @@
       "required": true,
       "types": [
         {
-          "type": "_expression",
+          "type": "array_in_expression",
+          "named": true
+        },
+        {
+          "type": "assignment_expression",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "call_expression",
           "named": true
         },
         {
@@ -1084,11 +1569,47 @@
           "named": true
         },
         {
+          "type": "context_variable_expansion",
+          "named": true
+        },
+        {
           "type": "embedded_code",
           "named": true
         },
         {
+          "type": "grouping_expression",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
           "type": "preprocessor_macro_expansion",
+          "named": true
+        },
+        {
+          "type": "subscript_expression",
+          "named": true
+        },
+        {
+          "type": "ternary_expression",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "update_expression",
           "named": true
         }
       ]
@@ -1103,7 +1624,55 @@
         "required": false,
         "types": [
           {
-            "type": "_statement",
+            "type": "break_statement",
+            "named": true
+          },
+          {
+            "type": "continue_statement",
+            "named": true
+          },
+          {
+            "type": "delete_statement",
+            "named": true
+          },
+          {
+            "type": "expression_statement",
+            "named": true
+          },
+          {
+            "type": "for_statement",
+            "named": true
+          },
+          {
+            "type": "foreach_statement",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "next_statement",
+            "named": true
+          },
+          {
+            "type": "null_statement",
+            "named": true
+          },
+          {
+            "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "statement_block",
+            "named": true
+          },
+          {
+            "type": "try_statement",
+            "named": true
+          },
+          {
+            "type": "while_statement",
             "named": true
           }
         ]
@@ -1113,7 +1682,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -1121,11 +1702,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -1135,7 +1752,55 @@
         "required": true,
         "types": [
           {
-            "type": "_statement",
+            "type": "break_statement",
+            "named": true
+          },
+          {
+            "type": "continue_statement",
+            "named": true
+          },
+          {
+            "type": "delete_statement",
+            "named": true
+          },
+          {
+            "type": "expression_statement",
+            "named": true
+          },
+          {
+            "type": "for_statement",
+            "named": true
+          },
+          {
+            "type": "foreach_statement",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "next_statement",
+            "named": true
+          },
+          {
+            "type": "null_statement",
+            "named": true
+          },
+          {
+            "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "statement_block",
+            "named": true
+          },
+          {
+            "type": "try_statement",
+            "named": true
+          },
+          {
+            "type": "while_statement",
             "named": true
           }
         ]
@@ -1174,6 +1839,10 @@
           },
           {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
             "named": true
           }
         ]
@@ -1220,7 +1889,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -1228,11 +1909,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -1242,7 +1959,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -1250,11 +1979,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -1351,7 +2116,11 @@
         "required": true,
         "types": [
           {
-            "type": "_preprocessor_expression",
+            "type": "preprocessor_condition",
+            "named": true
+          },
+          {
+            "type": "preprocessor_logical_expression",
             "named": true
           }
         ]
@@ -1375,7 +2144,11 @@
         "required": true,
         "types": [
           {
-            "type": "_preprocessor_expression",
+            "type": "preprocessor_condition",
+            "named": true
+          },
+          {
+            "type": "preprocessor_logical_expression",
             "named": true
           }
         ]
@@ -1439,7 +2212,55 @@
             "named": false
           },
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -1468,7 +2289,19 @@
             "named": false
           },
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -1476,7 +2309,19 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
+            "named": true
+          },
+          {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
             "named": true
           },
           {
@@ -1484,7 +2329,31 @@
             "named": false
           },
           {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -1512,7 +2381,19 @@
         "required": false,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -1520,11 +2401,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -1672,7 +2589,19 @@
         "required": false,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -1680,11 +2609,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -1751,6 +2716,7 @@
   {
     "type": "program",
     "named": true,
+    "root": true,
     "fields": {},
     "children": {
       "multiple": true,
@@ -1808,7 +2774,19 @@
         "required": false,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -1816,11 +2794,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -1856,7 +2870,55 @@
       "required": false,
       "types": [
         {
-          "type": "_statement",
+          "type": "break_statement",
+          "named": true
+        },
+        {
+          "type": "continue_statement",
+          "named": true
+        },
+        {
+          "type": "delete_statement",
+          "named": true
+        },
+        {
+          "type": "expression_statement",
+          "named": true
+        },
+        {
+          "type": "for_statement",
+          "named": true
+        },
+        {
+          "type": "foreach_statement",
+          "named": true
+        },
+        {
+          "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "next_statement",
+          "named": true
+        },
+        {
+          "type": "null_statement",
+          "named": true
+        },
+        {
+          "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "statement_block",
+          "named": true
+        },
+        {
+          "type": "try_statement",
+          "named": true
+        },
+        {
+          "type": "while_statement",
           "named": true
         }
       ]
@@ -1886,7 +2948,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -1894,11 +2968,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -1929,7 +3039,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -1937,11 +3059,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -1951,7 +3109,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -1959,11 +3129,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -1973,7 +3179,19 @@
         "required": false,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -1981,11 +3199,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -2046,7 +3300,19 @@
       "required": false,
       "types": [
         {
-          "type": "_expression",
+          "type": "array_in_expression",
+          "named": true
+        },
+        {
+          "type": "assignment_expression",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "call_expression",
           "named": true
         },
         {
@@ -2054,11 +3320,47 @@
           "named": true
         },
         {
+          "type": "context_variable_expansion",
+          "named": true
+        },
+        {
           "type": "embedded_code",
           "named": true
         },
         {
+          "type": "grouping_expression",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
           "type": "preprocessor_macro_expansion",
+          "named": true
+        },
+        {
+          "type": "subscript_expression",
+          "named": true
+        },
+        {
+          "type": "ternary_expression",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "update_expression",
           "named": true
         }
       ]
@@ -2073,7 +3375,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -2081,11 +3395,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -2127,7 +3477,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -2135,11 +3497,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]
@@ -2169,7 +3567,23 @@
       "required": true,
       "types": [
         {
-          "type": "_variable_declarator",
+          "type": "array_declarator",
+          "named": true
+        },
+        {
+          "type": "conditional_preprocessing",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "init_declarator",
+          "named": true
+        },
+        {
+          "type": "preprocessor_macro_expansion",
           "named": true
         }
       ]
@@ -2184,7 +3598,55 @@
         "required": true,
         "types": [
           {
-            "type": "_statement",
+            "type": "break_statement",
+            "named": true
+          },
+          {
+            "type": "continue_statement",
+            "named": true
+          },
+          {
+            "type": "delete_statement",
+            "named": true
+          },
+          {
+            "type": "expression_statement",
+            "named": true
+          },
+          {
+            "type": "for_statement",
+            "named": true
+          },
+          {
+            "type": "foreach_statement",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "next_statement",
+            "named": true
+          },
+          {
+            "type": "null_statement",
+            "named": true
+          },
+          {
+            "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "statement_block",
+            "named": true
+          },
+          {
+            "type": "try_statement",
+            "named": true
+          },
+          {
+            "type": "while_statement",
             "named": true
           }
         ]
@@ -2194,7 +3656,19 @@
         "required": true,
         "types": [
           {
-            "type": "_expression",
+            "type": "array_in_expression",
+            "named": true
+          },
+          {
+            "type": "assignment_expression",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "call_expression",
             "named": true
           },
           {
@@ -2202,11 +3676,47 @@
             "named": true
           },
           {
+            "type": "context_variable_expansion",
+            "named": true
+          },
+          {
             "type": "embedded_code",
             "named": true
           },
           {
+            "type": "grouping_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
             "type": "preprocessor_macro_expansion",
+            "named": true
+          },
+          {
+            "type": "subscript_expression",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "update_expression",
             "named": true
           }
         ]

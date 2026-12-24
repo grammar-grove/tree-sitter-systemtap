@@ -45,3 +45,19 @@ private global a1%, a2%[65535];
       wrap: (wrap)
       (array_size_specifier
         size: (number)))))
+
+================================================================================
+Negative initial value
+================================================================================
+
+global x = -1
+
+--------------------------------------------------------------------------------
+
+(program
+  (variable_declaration
+    (init_declarator
+      name: (identifier)
+      value: (unary_expression
+        argument: (literal
+          (number))))))
