@@ -1,0 +1,27 @@
+global counts
+/*     ^ definition.variable */
+global limit = 100
+/*     ^ definition.variable */
+
+@define report_header %( printf("%s\n", "calls") %)
+/*      ^ definition.macro */
+
+function format_count:string(name:string, count:long)
+/*       ^ definition.function */
+{
+	return sprintf("%-20s %d", name, count)
+	/*     ^ reference.call */
+}
+
+probe syscall_entry = syscall.*
+/*    ^ definition.function */
+{
+	process_name = execname()
+	/*             ^ reference.call */
+}
+
+probe syscall_exit += syscall.*.return
+/*    ^ definition.function */
+{
+	finished = 1
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "systemtap",
+      "camelcase": "SystemTap",
+      "scope": "source.systemtap",
+      "path": ".",
+      "file-types": ["stp", "stpm"],
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm",
+      "tags": "queries/tags.scm",
+      "injection-regex": "^(systemtap|stap)$"
+    }
+  ],
+  "metadata": {
+    "version": "0.2.1",
+    "license": "MIT",
+    "description": "SystemTap grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "OK Ryoko",
+        "email": "ryoko@kyomu.jp.net"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-systemtap"
+    }
+  }
+}

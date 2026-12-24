@@ -1,0 +1,10 @@
+# A comment
+# <- comment
+
+global limit = -1
+// <- keyword
+
+function f:long() { return 1 }
+// <- keyword.function
+//         ^ type.builtin
+//                  ^ keyword.return
