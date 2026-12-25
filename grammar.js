@@ -82,13 +82,22 @@ module.exports = grammar({
 
     preprocessor_macro_definition: ($) =>
       seq(
-        "@define",
+        alias(token(prec(3, /@define\s/)), "@define"),
         field("name", $.identifier),
         optional(seq("(", field("parameter", seqdel(",", $.identifier)), ")")),
         token(prec(2, "%(")),
-        field("body", optional(choice($.conditional_preprocessing, $.preprocessor_tokens))),
+        field("body", optional($._preprocessor_body)),
         token(prec(2, "%)")),
       ),
+
+    // Text between the markers, in which another conditional or a macro definition may nest.
+    _preprocessor_body: ($) => {
+      const nested = choice($.conditional_preprocessing, $.preprocessor_macro_definition);
+      return choice(
+        seq($.preprocessor_tokens, repeat(seq(nested, optional($.preprocessor_tokens)))),
+        repeat1(seq(nested, optional($.preprocessor_tokens))),
+      );
+    },
 
     preprocessor_tokens: (_) => repeat1(choice(token(prec(2, /[^%)]|[^%][)]|[%][^%(]/)), token(prec(2, /[%()]/)))),
 
@@ -97,7 +106,7 @@ module.exports = grammar({
         seq(
           "@",
           field("name", token.immediate(/[$A-Z_a-z][$0-9A-Z_a-z]*/)),
-          optional(seq("(", field("argument", seqdel(",", $._expression)), ")")),
+          optional(seq("(", field("argument", seqdel(",", $._rvalue)), ")")),
         ),
       ),
 
@@ -106,17 +115,13 @@ module.exports = grammar({
         token(prec(2, "%(")),
         field("condition", $._preprocessor_expression),
         token(prec(2, "%?")),
-        field("consequence", optional(choice($.conditional_preprocessing, $.preprocessor_tokens))),
-        optional(
-          seq(
-            token(prec(2, "%:")),
-            field("alternative", optional(choice($.conditional_preprocessing, $.preprocessor_tokens))),
-          ),
-        ),
+        field("consequence", optional($._preprocessor_body)),
+        optional(seq(token(prec(2, "%:")), field("alternative", optional($._preprocessor_body)))),
         token(prec(2, "%)")),
       ),
 
-    _preprocessor_expression: ($) => choice($.preprocessor_logical_expression, $.preprocessor_condition),
+    _preprocessor_expression: ($) =>
+      choice($.preprocessor_logical_expression, $.preprocessor_condition, $.preprocessor_macro_expansion),
 
     preprocessor_logical_expression: ($) => {
       const table = [
@@ -142,7 +147,7 @@ module.exports = grammar({
       seq(
         field("left", choice($.preprocessor_constant, $.literal)),
         choice("==", "<=", "<", ">", ">=", "!="),
-        field("right", $.literal),
+        field("right", choice($.literal, $.preprocessor_constant)),
       ),
 
     preprocessor_constant: (_) =>
@@ -161,11 +166,14 @@ module.exports = grammar({
 
     embedded_tokens: (_) => repeat1(choice(token(prec(2, /[^%}]|[^%][}]/)), token(prec(2, /[%}]/)))),
 
-    probe_point_definition: ($) =>
-      seq("probe", field("probe_point", $._probe_point_seq), field("body", $.statement_block)),
+    probe_point_definition: ($) => seq("probe", field("probe_point", $._probe_point_seq), field("body", $._probe_body)),
 
-    _probe_point_seq: ($) =>
-      choice($.preprocessor_macro_expansion, $.conditional_preprocessing, seqdel(",", $.probe_point)),
+    // A conditional may stand between the points, with or without a comma of its own.
+    _probe_point_seq: ($) => {
+      const cond = seq($.conditional_preprocessing, optional(alias($._probe_point_after_conditional, $.probe_point)));
+      const point = choice($.preprocessor_macro_expansion, $.probe_point);
+      return seq(choice(point, cond), repeat(choice(seq(",", choice(point, cond)), cond)));
+    },
 
     probe_point: ($) =>
       prec.right(
@@ -176,11 +184,40 @@ module.exports = grammar({
         ),
       ),
 
+    // A point that follows a conditional straight away cannot begin with `{`, which opens the body there.
+    _probe_point_after_conditional: ($) =>
+      prec.right(
+        seq(
+          field(
+            "component",
+            seq($.probe_point_component, repeat(seq(".", choice($.probe_point_component, $.probe_point_expansion)))),
+          ),
+          optional(field("sufficiency_mark", $.sufficiency_mark)),
+          optional(field("arming_condition", $._if_clause)),
+        ),
+      ),
+
     probe_point_component: ($) =>
-      seq(field("pattern", /[*A-Z_a-z][*0-9A-Z_a-z]*/), optional(seq("(", field("parameter", $._rvalue), ")"))),
+      choice(
+        seq(field("pattern", /[*A-Z_a-z][*0-9A-Z_a-z]*/), optional(seq("(", field("parameter", $._rvalue), ")"))),
+        field("pattern", $.script_argument_number),
+        field("pattern", $.script_argument_string),
+      ),
 
     probe_point_expansion: ($) =>
-      prec.right(seq("{", seqdel(",", choice($.probe_point_component, $.probe_point_expansion)), "}")),
+      prec.right(
+        seq(
+          "{",
+          seqdel(
+            ",",
+            seq(
+              choice($.probe_point_component, $.probe_point_expansion),
+              optional(field("sufficiency_mark", $.sufficiency_mark)),
+            ),
+          ),
+          "}",
+        ),
+      ),
 
     sufficiency_mark: (_) => choice("!", "?"),
 
@@ -190,8 +227,8 @@ module.exports = grammar({
         field("alias", choice($.preprocessor_macro_expansion, $.conditional_preprocessing, $.probe_point)),
         "=",
         field("probe_point", $._probe_point_seq),
-        field("body", $.statement_block),
-        optional(seq(",", field("epilogue", $.statement_block))),
+        field("body", $._probe_body),
+        optional(seq(",", field("epilogue", $._probe_body))),
       ),
 
     probe_point_alias_epilogue: ($) =>
@@ -200,8 +237,10 @@ module.exports = grammar({
         field("alias", choice($.preprocessor_macro_expansion, $.conditional_preprocessing, $.probe_point)),
         "+=",
         field("probe_point", $._probe_point_seq),
-        field("body", $.statement_block),
+        field("body", $._probe_body),
       ),
+
+    _probe_body: ($) => $.statement_block,
 
     variable_declaration: ($) =>
       prec.right(
@@ -287,7 +326,7 @@ module.exports = grammar({
             optional(seq(":", field("priority", $.literal))),
           ),
         ),
-        field("body", choice($.embedded_code, $.statement_block)),
+        field("body", choice($.embedded_code, $.statement_block, $.conditional_preprocessing)),
       ),
 
     parameter: ($) => seq(field("name", $.identifier), optional(seq(":", field("type", $.type)))),
@@ -377,7 +416,7 @@ module.exports = grammar({
 
     foreach_array: ($) =>
       seq(
-        field("array", $.identifier),
+        field("array", choice($.identifier, $.preprocessor_macro_expansion)),
         optional(field("index", $.tuple_index)),
         optional(field("aggregation_operator", $.aggregation_operator)),
         optional(field("sort_direction", $.sort_direction)),
@@ -461,6 +500,7 @@ module.exports = grammar({
         ["/", PREC.MULTIPLICATION],
         ["<", PREC.RELATIONAL],
         ["<<", PREC.BITWISE_SHIFT],
+        [">>>", PREC.BITWISE_SHIFT],
         ["<=", PREC.RELATIONAL],
         ["==", PREC.EQUAL],
         ["=~", PREC.EQUAL],
@@ -493,7 +533,10 @@ module.exports = grammar({
         PREC.ASSIGNMENT,
         seq(
           field("left", $._lvalue),
-          field("operator", choice("%=", "&=", "*=", "+=", "-=", ".=", "/=", "<<=", "<<<", "=", ">>=", "^=", "|=")),
+          field(
+            "operator",
+            choice("%=", "&=", "*=", "+=", "-=", ".=", "/=", "<<=", "<<<", "=", ">>=", ">>>=", "^=", "|="),
+          ),
           field("right", $._rvalue),
         ),
       ),
@@ -524,7 +567,13 @@ module.exports = grammar({
     literal: ($) =>
       choice($.concatenated_string, $.string, $.script_argument_string, $.script_argument_number, $.number),
 
-    concatenated_string: ($) => prec.right(seq($.string, repeat1($.string))),
+    concatenated_string: ($) =>
+      prec.right(
+        choice(
+          seq($.string, repeat1($.string)),
+          prec.right(1, seq(choice($.preprocessor_macro_expansion, $.script_argument_string), repeat1($.string))),
+        ),
+      ),
 
     string: ($) =>
       seq(
@@ -533,8 +582,7 @@ module.exports = grammar({
         '"',
       ),
 
-    escape_sequence: (_) =>
-      token(seq("\\", choice("a", "b", "f", "n", "r", "t", "v", '"', "\\", /[0-7]{1,3}/, /x[0-9A-Fa-f]{2,}/))),
+    escape_sequence: (_) => token(seq("\\", choice(/[0-7]{1,3}/, /x[0-9A-Fa-f]{2,}/, /[^\n0-7x]/))),
 
     script_argument_string: (_) => /[@](#|[1-9][0-9]?)/,
 

@@ -1,0 +1,246 @@
+========================================================================
+Macro expansions as macro arguments and in front of a string
+========================================================================
+
+probe begin {
+  @a(@b(1), 2)
+  f(@m "x")
+  g(@2 "y" "z")
+}
+probe kernel.function(@prefix "sys_x") ? {}
+
+---
+
+(program
+  (probe_point_definition
+    probe_point: (probe_point
+      component: (probe_point_component))
+    body: (statement_block
+      (expression_statement
+        (preprocessor_macro_expansion
+          argument: (preprocessor_macro_expansion
+            argument: (literal
+              (number)))
+          argument: (literal
+            (number))))
+      (expression_statement
+        (call_expression
+          function: (identifier)
+          argument: (literal
+            (concatenated_string
+              (preprocessor_macro_expansion)
+              (string)))))
+      (expression_statement
+        (call_expression
+          function: (identifier)
+          argument: (literal
+            (concatenated_string
+              (script_argument_string)
+              (string)
+              (string)))))))
+  (probe_point_definition
+    probe_point: (probe_point
+      component: (probe_point_component)
+      component: (probe_point_component
+        parameter: (literal
+          (concatenated_string
+            (preprocessor_macro_expansion)
+            (string))))
+      sufficiency_mark: (sufficiency_mark))
+    body: (statement_block)))
+
+========================================================================
+Conditionals and macro definitions nested in macro bodies
+========================================================================
+
+%( kernel_v < "2.6.40" && CONFIG_X == "y" %?
+@define a
+%(
+  x = @defined(y)
+%( systemtap_v <= "1.4" %? z %)
+%)
+%)
+@define b %( @c(%( arch == "x86_64" %? 1 %: 0 %)) %)
+
+---
+
+(program
+  (conditional_preprocessing
+    condition: (preprocessor_logical_expression
+      left: (preprocessor_condition
+        left: (preprocessor_constant)
+        right: (literal
+          (string)))
+      right: (preprocessor_condition
+        left: (preprocessor_constant)
+        right: (literal
+          (string))))
+    consequence: (preprocessor_macro_definition
+      name: (identifier)
+      body: (preprocessor_tokens)
+      body: (conditional_preprocessing
+        condition: (preprocessor_condition
+          left: (preprocessor_constant)
+          right: (literal
+            (string)))
+        consequence: (preprocessor_tokens))))
+  (preprocessor_macro_definition
+    name: (identifier)
+    body: (preprocessor_tokens)
+    body: (conditional_preprocessing
+      condition: (preprocessor_condition
+        left: (preprocessor_constant)
+        right: (literal
+          (string)))
+      consequence: (preprocessor_tokens)
+      alternative: (preprocessor_tokens))
+    body: (preprocessor_tokens)))
+
+========================================================================
+Conditionals between probe points
+========================================================================
+
+probe a = b ?,
+%( arch == "x" %?
+  c ?,
+%)
+  d
+{
+  x = 1
+}
+probe e, %( @m %? f %) {}
+
+---
+
+(program
+  (probe_point_alias_prologue
+    alias: (probe_point
+      component: (probe_point_component))
+    probe_point: (probe_point
+      component: (probe_point_component)
+      sufficiency_mark: (sufficiency_mark))
+    probe_point: (conditional_preprocessing
+      condition: (preprocessor_condition
+        left: (preprocessor_constant)
+        right: (literal
+          (string)))
+      consequence: (preprocessor_tokens))
+    probe_point: (probe_point
+      component: (probe_point_component))
+    body: (statement_block
+      (expression_statement
+        (assignment_expression
+          left: (identifier)
+          right: (literal
+            (number))))))
+  (probe_point_definition
+    probe_point: (probe_point
+      component: (probe_point_component))
+    probe_point: (conditional_preprocessing
+      condition: (preprocessor_macro_expansion)
+      consequence: (preprocessor_tokens))
+    body: (statement_block)))
+
+========================================================================
+Probe points from script arguments and with sufficiency marks in braces
+========================================================================
+
+probe $1.call, @2 {}
+probe kernel.{trace("a")!, trace("b")} {}
+
+---
+
+(program
+  (probe_point_definition
+    probe_point: (probe_point
+      component: (probe_point_component
+        pattern: (script_argument_number))
+      component: (probe_point_component))
+    probe_point: (probe_point
+      component: (probe_point_component
+        pattern: (script_argument_string)))
+    body: (statement_block))
+  (probe_point_definition
+    probe_point: (probe_point
+      component: (probe_point_component)
+      component: (probe_point_expansion
+        (probe_point_component
+          parameter: (literal
+            (string)))
+        sufficiency_mark: (sufficiency_mark)
+        (probe_point_component
+          parameter: (literal
+            (string)))))
+    body: (statement_block)))
+
+========================================================================
+Unsigned shift, string escapes and macro arrays in foreach
+========================================================================
+
+probe begin {
+  a >>>= b
+  c = a >>> 4
+  s = "\'\{\.\?"
+  foreach (k in @hist_log(x)) next
+}
+
+---
+
+(program
+  (probe_point_definition
+    probe_point: (probe_point
+      component: (probe_point_component))
+    body: (statement_block
+      (expression_statement
+        (assignment_expression
+          left: (identifier)
+          right: (identifier)))
+      (expression_statement
+        (assignment_expression
+          left: (identifier)
+          right: (binary_expression
+            left: (identifier)
+            right: (literal
+              (number)))))
+      (expression_statement
+        (assignment_expression
+          left: (identifier)
+          right: (literal
+            (string
+              (escape_sequence)
+              (escape_sequence)
+              (escape_sequence)
+              (escape_sequence)))))
+      (foreach_statement
+        declarator: (foreach_declarator
+          key: (identifier))
+        array: (foreach_array
+          array: (preprocessor_macro_expansion
+            argument: (identifier)))
+        body: (next_statement)))))
+
+========================================================================
+Function with a conditional body
+========================================================================
+
+function f:long()
+%( 1 == 0 %?
+{ return 0 }
+%:
+%{ x %}
+%)
+
+---
+
+(program
+  (function_definition
+    name: (identifier)
+    return_type: (type)
+    body: (conditional_preprocessing
+      condition: (preprocessor_condition
+        left: (literal
+          (number))
+        right: (literal
+          (number)))
+      consequence: (preprocessor_tokens)
+      alternative: (preprocessor_tokens))))

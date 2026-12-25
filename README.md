@@ -31,6 +31,18 @@ mise run format
 Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
 pins commits by SHA.
 
+## Limitations
+
+SystemTap runs a preprocessor before it parses, and this grammar parses the unprocessed text. A `%( condition %? ... %)`
+conditional is understood where a whole construct can stand in its place: a statement or expression, a macro body, a
+function body, an entry in a probe point list, or a top-level declaration. Its branches are kept as opaque text. A
+conditional that splices only a fragment of a construct is not parsed:
+
+- a branch that continues an expression (`a +` before the conditional, `+ b` inside it);
+- a conditional covering only the probe points or the header of a probe, leaving a lone `{ ... }` body behind;
+- a macro call whose arguments contain statements (`@m(0, f(); @x)`), or a macro expansion standing for a probe point
+  in front of another one.
+
 ## License
 
 [MIT](LICENSE), with the upstream authors' copyright retained.

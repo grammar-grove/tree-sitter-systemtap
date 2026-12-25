@@ -311,6 +311,10 @@
             "named": false
           },
           {
+            "type": ">>>=",
+            "named": false
+          },
+          {
             "type": "^=",
             "named": false
           },
@@ -540,6 +544,10 @@
           },
           {
             "type": ">>",
+            "named": false
+          },
+          {
+            "type": ">>>",
             "named": false
           },
           {
@@ -808,6 +816,14 @@
       "required": true,
       "types": [
         {
+          "type": "preprocessor_macro_expansion",
+          "named": true
+        },
+        {
+          "type": "script_argument_string",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         }
@@ -819,11 +835,15 @@
     "named": true,
     "fields": {
       "alternative": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
             "type": "conditional_preprocessing",
+            "named": true
+          },
+          {
+            "type": "preprocessor_macro_definition",
             "named": true
           },
           {
@@ -843,15 +863,23 @@
           {
             "type": "preprocessor_logical_expression",
             "named": true
+          },
+          {
+            "type": "preprocessor_macro_expansion",
+            "named": true
           }
         ]
       },
       "consequence": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
             "type": "conditional_preprocessing",
+            "named": true
+          },
+          {
+            "type": "preprocessor_macro_definition",
             "named": true
           },
           {
@@ -1243,6 +1271,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "preprocessor_macro_expansion",
+            "named": true
           }
         ]
       },
@@ -1470,6 +1502,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "conditional_preprocessing",
+            "named": true
+          },
           {
             "type": "embedded_code",
             "named": true
@@ -2097,6 +2133,10 @@
           {
             "type": "literal",
             "named": true
+          },
+          {
+            "type": "preprocessor_constant",
+            "named": true
           }
         ]
       }
@@ -2121,6 +2161,10 @@
           },
           {
             "type": "preprocessor_logical_expression",
+            "named": true
+          },
+          {
+            "type": "preprocessor_macro_expansion",
             "named": true
           }
         ]
@@ -2150,6 +2194,10 @@
           {
             "type": "preprocessor_logical_expression",
             "named": true
+          },
+          {
+            "type": "preprocessor_macro_expansion",
+            "named": true
           }
         ]
       }
@@ -2160,11 +2208,15 @@
     "named": true,
     "fields": {
       "body": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
             "type": "conditional_preprocessing",
+            "named": true
+          },
+          {
+            "type": "preprocessor_macro_definition",
             "named": true
           },
           {
@@ -2228,7 +2280,15 @@
             "named": true
           },
           {
+            "type": "conditional_preprocessing",
+            "named": true
+          },
+          {
             "type": "context_variable_expansion",
+            "named": true
+          },
+          {
+            "type": "embedded_code",
             "named": true
           },
           {
@@ -2245,6 +2305,10 @@
           },
           {
             "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "preprocessor_macro_expansion",
             "named": true
           },
           {
@@ -2653,6 +2717,20 @@
             "named": true
           }
         ]
+      },
+      "pattern": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "script_argument_number",
+            "named": true
+          },
+          {
+            "type": "script_argument_string",
+            "named": true
+          }
+        ]
       }
     }
   },
@@ -2697,7 +2775,18 @@
   {
     "type": "probe_point_expansion",
     "named": true,
-    "fields": {},
+    "fields": {
+      "sufficiency_mark": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "sufficiency_mark",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -3918,6 +4007,14 @@
   },
   {
     "type": ">>=",
+    "named": false
+  },
+  {
+    "type": ">>>",
+    "named": false
+  },
+  {
+    "type": ">>>=",
     "named": false
   },
   {
