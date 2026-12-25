@@ -74,15 +74,8 @@
         {
           "type": "ALIAS",
           "content": {
-            "type": "TOKEN",
-            "content": {
-              "type": "PREC",
-              "value": 3,
-              "content": {
-                "type": "PATTERN",
-                "value": "@define\\s"
-              }
-            }
+            "type": "SYMBOL",
+            "name": "_define"
           },
           "named": false,
           "value": "@define"
@@ -4433,7 +4426,12 @@
       }
     ]
   ],
-  "externals": [],
+  "externals": [
+    {
+      "type": "SYMBOL",
+      "name": "_define"
+    }
+  ],
   "inline": [
     "_component",
     "_expression",

@@ -244,3 +244,41 @@ function f:long()
           (number)))
       consequence: (preprocessor_tokens)
       alternative: (preprocessor_tokens))))
+
+================================================================================
+Words that begin with define inside a macro body
+================================================================================
+
+@define a %( @defined($x) @define_b %)
+@define c %(
+  @define d %( 1 %)
+%)
+
+--------------------------------------------------------------------------------
+
+(program
+  (preprocessor_macro_definition
+    name: (identifier)
+    body: (preprocessor_tokens))
+  (preprocessor_macro_definition
+    name: (identifier)
+    body: (preprocessor_macro_definition
+      name: (identifier)
+      body: (preprocessor_tokens))))
+
+================================================================================
+The define keyword ends before the space that follows it
+:cst
+================================================================================
+
+@define a %( 1 %)
+
+--------------------------------------------------------------------------------
+
+1:0  - 2:0    program
+1:0  - 1:17     preprocessor_macro_definition
+1:0  - 1:7        "@define"
+1:8  - 1:9        name: identifier `a`
+1:10 - 1:12       "%("
+1:12 - 1:14       body: preprocessor_tokens ` 1`
+1:14 - 1:17       "%)"

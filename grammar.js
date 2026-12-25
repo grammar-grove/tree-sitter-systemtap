@@ -46,6 +46,8 @@ module.exports = grammar({
 
   extras: ($) => [/\s|\r?\n/, $.comment],
 
+  externals: ($) => [$._define],
+
   word: ($) => $.identifier,
 
   precedences: ($) => [[$.concatenated_string, $.literal]],
@@ -82,7 +84,7 @@ module.exports = grammar({
 
     preprocessor_macro_definition: ($) =>
       seq(
-        alias(token(prec(3, /@define\s/)), "@define"),
+        alias($._define, "@define"),
         field("name", $.identifier),
         optional(seq("(", field("parameter", seqdel(",", $.identifier)), ")")),
         token(prec(2, "%(")),
