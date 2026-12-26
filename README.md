@@ -38,8 +38,9 @@ conditional is understood where a whole construct can stand in its place: a stat
 function body, an entry in a probe point list, or a top-level declaration. Its branches are kept as opaque text. A
 conditional that splices only a fragment of a construct is not parsed:
 
-- a branch that continues an expression (`a +` before the conditional, `+ b` inside it);
-- a conditional covering only the probe points or the header of a probe, leaving a lone `{ ... }` body behind;
+- a branch that continues an expression (`x = a` before the conditional, `+ b` inside it), which is read as a
+  statement of its own;
+- a conditional covering the header of a probe (`probe begin`), leaving a lone `{ ... }` body behind;
 - a macro call whose arguments contain statements (`@m(0, f(); @x)`), or a macro expansion standing for a probe point
   in front of another one.
 
